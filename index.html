@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Моему мужу ❤️</title>
+  <style>
+    /* Сброс и базовые настройки */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      padding: 16px;
+      /* Основной фон #090c0c, поверх него градиент + анимированные сердечки */
+      background-color: #090c0c;
+      /* Градиент: слева оранжевый, справа серый, поверх базового фона */
+      background-image: 
+        radial-gradient(circle at 0% 50%, rgba(255, 140, 0, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 100% 50%, rgba(100, 100, 120, 0.35) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Контейнер для анимированных сердечек (белые и жёлтые) */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; /* чтобы не мешали нажатию на кнопку */
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: clamp(1.2rem, 6vw, 2.5rem);
+      opacity: 0;
+      animation: floatUp 8s linear infinite;
+      color: rgba(255, 255, 255, 0.8);
+      text-shadow: 0 0 8px rgba(255, 200, 100, 0.8);
+      will-change: transform, opacity;
+    }
+
+    /* Жёлтые сердечки */
+    .heart.yellow {
+      color: rgba(255, 220, 100, 0.9);
+      text-shadow: 0 0 12px rgba(255, 200, 0, 0.9);
+    }
+
+    /* Белые сердечки */
+    .heart.white {
+      color: rgba(255, 255, 255, 0.8);
+      text-shadow: 0 0 10px rgba(255, 100, 150, 0.8);
+    }
+
+    /* Анимация полёта вверх с изменением размера и вращения */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.6) rotate(0deg);
+        opacity: 0.4;
+      }
+      20% {
+        opacity: 1;
+      }
+      80% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-20vh) scale(1.3) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    /* Основной контент — поверх сердечек */
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      background: rgba(10, 15, 15, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px 48px 40px 40px;
+      padding: 32px 24px 40px 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(255, 140, 0, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 180, 100, 0.3);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 8vw, 2.6rem);
+      font-weight: 600;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #ffe6b0, #ffb87c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+      text-shadow: 0 0 15px rgba(255, 150, 0, 0.5);
+      animation: titlePulse 2.5s infinite ease-in-out;
+    }
+
+    @keyframes titlePulse {
+      0% { opacity: 0.9; transform: scale(1); text-shadow: 0 0 10px rgba(255, 150, 0, 0.4); }
+      50% { opacity: 1; transform: scale(1.02); text-shadow: 0 0 25px rgba(255, 200, 100, 0.9); }
+      100% { opacity: 0.9; transform: scale(1); text-shadow: 0 0 10px rgba(255, 150, 0, 0.4); }
+    }
+
+    button {
+      background: rgba(30, 30, 40, 0.7);
+      border: 2px solid rgba(255, 200, 150, 0.8);
+      color: #ffdbb5;
+      font-size: 1.4rem;
+      font-weight: 600;
+      padding: 16px 28px;
+      border-radius: 80px;
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5), 0 0 20px rgba(255, 140, 0, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s;
+      margin-bottom: 32px;
+      width: 100%;
+      max-width: 300px;
+      letter-spacing: 1.5px;
+      animation: buttonGlow 2s infinite alternate;
+    }
+
+    @keyframes buttonGlow {
+      from { box-shadow: 0 8px 20px rgba(0,0,0,0.5), 0 0 15px rgba(255, 160, 0, 0.5); border-color: rgba(255, 200, 150, 0.8); }
+      to { box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 35px rgba(255, 200, 100, 0.9); border-color: #fff0c0; }
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    #card {
+      background: rgba(20, 20, 28, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 56px 56px 48px 48px;
+      padding: 30px 20px 36px 20px;
+      box-shadow: 0 20px 30px -5px black, inset 0 0 30px rgba(255, 180, 100, 0.3), 0 0 0 2px rgba(255, 255, 180, 0.2);
+      border: 1px solid rgba(255, 200, 150, 0.6);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      opacity: 0;
+      transform: scale(0.85) translateY(20px);
+      pointer-events: none;
+      margin-top: 8px;
+    }
+
+    #card.show {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Контент внутри открытки */
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .heart-gif {
+      font-size: 5rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 20px #ff5e7c);
+      animation: heartbeat 1.3s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.3); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.3); }
+      70% { transform: scale(1); }
+    }
+
+    .message {
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      line-height: 1.5;
+      color: #ffefe2;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+      padding: 8px 12px;
+    }
+
+    .message p {
+      margin: 12px 0;
+    }
+
+    .from-to {
+      width: 100%;
+      margin-top: 20px;
+      border-top: 2px dashed rgba(255, 200, 150, 0.7);
+      padding-top: 24px;
+      font-size: 1.4rem;
+      background: rgba(0,0,0,0.2);
+      border-radius: 60px;
+      padding: 20px 16px;
+      backdrop-filter: blur(5px);
+    }
+
+    .from-to p {
+      margin: 8px 0;
+      color: #ffd8bf;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .from-to strong {
+      color: #ffba7a;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-right: 6px;
+    }
+
+    /* Адаптация для совсем маленьких экранов */
+    @media (max-width: 420px) {
+      .container {
+        padding: 24px 16px 32px 16px;
+        border-radius: 36px 36px 30px 30px;
+      }
+      button {
+        font-size: 1.2rem;
+        padding: 14px 20px;
+      }
+      .heart-gif {
+        font-size: 4rem;
+      }
+      .message {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Контейнер для анимированных сердечек (белые и желтые) -->
+  <div class="floating-hearts" id="heartContainer"></div>
+  
+  <div class="container">
+    <h2>С Днём Святого Валентина</h2>
+    <button onclick="revealCard()">💌 Открыть послание 💌</button>
+    
+    <!-- Валентинка -->
+    <div id="card">
+      <div class="card-content">
+        <!-- Вместо GIF используем анимированный эмодзи, но выглядит не хуже :) -->
+        <div class="heart-gif">❤️</div>
+        <img src="assets/orig.jpeg" style="width: 100%;"/>
+        <!-- Милый текст от тебя (девушки) мужу, чтоб до слёз -->
+        <div class="message">
+          <p>Мой любимый,<br>моя опора и счастье...</p>
+          <p>Спасибо, что ты есть.<br>С тобой каждый день —<br>подарок судьбы.</p>
+          <p>💫 Ты — мой свет,<br>мой дом, моя вечность.</p>
+          <p>Я люблю тебя бесконечно.<br>Твоя лисичка ❤️</p>
+        </div>
+
+        <!-- Подпись от и до -->
+        <div class="from-to">
+          <p><strong>От:</strong> твоей девочки 🧚‍♀️</p>
+          <p><strong>Кому:</strong> моему котику ❤️</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Функция открытия (без изменений)
+    function revealCard() {
+      const card = document.getElementById('card');
+      card.classList.add('show');
+    }
+
+    // Генерация анимированных сердечек (белые и жёлтые)
+    function createHearts() {
+      const container = document.getElementById('heartContainer');
+      const numberOfHearts = 45; // Количество сердечек
+
+      for (let i = 0; i < numberOfHearts; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        
+        // Чередуем желтый и белый классы
+        if (i % 2 === 0) {
+          heart.classList.add('yellow');
+          heart.innerHTML = '❤️'; // Можно заменить на жёлтое сердце, но оставим классику
+        } else {
+          heart.classList.add('white');
+          heart.innerHTML = '❤️';
+        }
+
+        // Случайное положение по ширине
+        const leftPos = Math.random() * 100; // %
+        heart.style.left = leftPos + '%';
+
+        // Случайная задержка начала анимации (чтобы не все сразу)
+        const delay = Math.random() * 12; // до 12 секунд
+        heart.style.animationDelay = delay + 's';
+
+        // Немного разная продолжительность (чтобы было естественнее)
+        const duration = 6 + Math.random() * 8; // от 6 до 14 сек
+        heart.style.animationDuration = duration + 's';
+
+        // Случайный размер через font-size (уже задан в clamp, но добавим индивидуальность)
+        const randomScale = 0.8 + Math.random() * 1.2;
+        heart.style.fontSize = (randomScale * 1.8) + 'rem';
+
+        container.appendChild(heart);
+      }
+    }
+
+    // Запускаем создание сердечек после загрузки страницы
+    window.addEventListener('load', createHearts);
+  </script>
+</body>
+</html>
